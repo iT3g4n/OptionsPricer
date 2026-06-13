@@ -1,0 +1,52 @@
+[project]
+name = "optionspricer"
+version = "0.1.0"
+description = "Options pricing from first principles: Black-Scholes, Greeks, trees, Monte Carlo, hedging and the volatility smile"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "iT3g4n" }]
+requires-python = ">=3.13"
+dependencies = ["numpy>=2.2", "scipy>=1.15"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.10"]
+market = ["pandas>=2.2", "yfinance>=0.2.50"]
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.3",
+    "mypy>=1.14",
+    "ruff>=0.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/optionspricer"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY", "RUF"]
+# Greek letters are the standard notation in this subject.
+allowed-confusables = ["σ", "ρ", "γ", "ν", "α", "–", "−", "×"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = ["E402", "E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "yfinance.*", "pandas.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.uv]
+# nbconvert 7.18 depends on turbohtml, which has no Windows ARM wheel and needs a C compiler.
+constraint-dependencies = ["nbconvert<7.18"]
