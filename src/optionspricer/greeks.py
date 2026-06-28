@@ -65,7 +65,7 @@ def greeks(
         vega=vega,
         theta=(
             -stock * normal_pdf(d1) * sigma / (2 * root_t)
-            - r * cash * ndtr(w * d2)
+            - w * r * cash * ndtr(w * d2)
             + w * q * stock * ndtr(w * d1)
         ),
         rho=w * T * cash * ndtr(w * d2),
