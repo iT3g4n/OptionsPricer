@@ -59,13 +59,13 @@ def use_style() -> None:
 
 
 def reference_line(ax: Any, label: str, *, x: float | None = None, y: float | None = None) -> None:
-    """Draw a dashed line at a known value, with its name beside it."""
+    """Draw a dashed line at a known value, named outside the plot for y or at the top for x."""
     style = {"color": MUTED, "linewidth": 1.2, "linestyle": (0, (5, 3)), "zorder": 1.5}
     if y is not None:
         ax.axhline(y, **style)
         ax.annotate(
-            label, (1, y), xycoords=("axes fraction", "data"), xytext=(0, 4),
-            textcoords="offset points", ha="right", va="bottom", color=MUTED, fontsize=9.5,
+            label, (1, y), xycoords=("axes fraction", "data"), xytext=(6, 0),
+            textcoords="offset points", ha="left", va="center", color=MUTED, fontsize=9.5,
         )  # fmt: skip
     if x is not None:
         ax.axvline(x, **style)
