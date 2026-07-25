@@ -51,7 +51,7 @@ def hedge_short_option(
     for i in range(steps):
         spot, next_spot = spots[:, i], spots[:, i + 1]
         delta = greeks(kind, spot, strike, expiry - i * dt, rate, vol, dividend).delta
-        cost = cost_rate * np.abs(delta) * spot
+        cost = cost_rate * np.abs(delta - shares) * spot
         cash = portfolio[:, i] - delta * spot - cost
         shares = delta
         portfolio[:, i + 1] = cash * np.exp(rate * dt) + shares * next_spot * np.exp(dividend * dt)
