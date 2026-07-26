@@ -67,7 +67,7 @@ def solve_tree(
             pays = (exercise > values) & (exercise > 0)
             if pays.any():
                 # Puts exercise when the price is low, calls when it is high.
-                boundary[i] = spots[pays].min() if kind == "put" else spots[pays].max()
+                boundary[i] = spots[pays].max() if kind == "put" else spots[pays].min()
             values = np.maximum(values, exercise)
 
     return TreeResult(float(values[0]), np.linspace(0, expiry, steps + 1), boundary)
