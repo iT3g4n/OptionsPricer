@@ -92,7 +92,7 @@ def price(
         control = (discount * terminal).mean(axis=0)
         known_mean = spot * np.exp(-dividend * expiry)
         covariance = np.cov(values, control)
-        beta = covariance[0, 1] / covariance[0, 0]
+        beta = covariance[0, 1] / covariance[1, 1]
         values = values - beta * (control - known_mean)
 
     return estimate(values)
