@@ -43,7 +43,7 @@ def implied_vol(
     # volatility s = σ√T.
     target = (V * np.exp(r * T) - intrinsic) / np.sqrt(forward * K)
     x = -np.abs(np.log(forward / K))
-    solvable = (target > 0) & (target < np.exp(x / 2))
+    solvable = (target > 0) & (target < np.exp(x / 2)) & (T > 0)
 
     total_vol = np.full(V.shape, np.nan)
     total_vol[solvable] = _solve(target[solvable], x[solvable])
